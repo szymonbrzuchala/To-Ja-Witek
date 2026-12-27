@@ -76,6 +76,10 @@ html[data-font="xl"] { --text-size: 1.52rem; --text-leading: 1.85; }
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   background: var(--bg);

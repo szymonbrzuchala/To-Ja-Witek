@@ -509,6 +509,9 @@
   btnToc.addEventListener("click", openDrawer);
   btnTocClose.addEventListener("click", closeDrawer);
   drawerBackdrop.addEventListener("click", closeDrawer);
+  drawerEl.addEventListener("click", (e) => {
+    if (e.target.closest("a.drawer-link")) closeDrawer();
+  });
   btnPrint.addEventListener("click", () => {
     closeDrawer();
     window.location.hash = "#cala-ksiazka";
