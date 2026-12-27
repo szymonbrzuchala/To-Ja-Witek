@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="paper" data-font="md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To ja, Witek! – Ilustrowana książka dla dzieci</title>
+  <meta name="description" content="Ilustrowana książka dla dzieci (7–9 lat) o siedmioletnim Witku, zawodniku akademii piłkarskiej Forza Wrocław, wielkich emocjach, przyjaźni i grze zespołowej.">
+  <meta property="og:title" content="To ja, Witek! – Ilustrowana książka dla dzieci">
+  <meta property="og:description" content="Przygody siedmioletniego Witka z akademii piłkarskiej Forza Wrocław. 6 rozdziałów, 15 autorskich ilustracji i wersja PDF do druku.">
+  <meta property="og:type" content="book">
+  <meta property="og:image" content="assets/ilustracje/01-okladka.jpg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#reader-main">Przejdź do treści książki</a>
+
+  <!-- Górny pasek czytnika -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn" id="btn-toc" type="button" aria-label="Otwórz spis treści" aria-expanded="false" aria-controls="toc-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="15" y2="18"></line>
+          </svg>
+          <span class="btn-label">Spis treści</span>
+        </button>
+        <a href="#okladka" class="brand" id="brand-home">
+          <span class="brand-ball" aria-hidden="true">⚽</span>
+          <span class="brand-title">To ja, Witek!</span>
+        </a>
+      </div>
+
+      <div class="topbar-center" id="topbar-context" aria-live="polite"></div>
+
+      <div class="topbar-right">
+        <div class="control-group" role="group" aria-label="Rozmiar czcionki">
+          <button class="icon-btn compact" id="btn-font-dec" type="button" title="Zmniejsz czcionkę" aria-label="Zmniejsz czcionkę">A−</button>
+          <button class="icon-btn compact" id="btn-font-inc" type="button" title="Powiększ czcionkę" aria-label="Powiększ czcionkę">A+</button>
+        </div>
+
+        <div class="control-group" role="group" aria-label="Motyw kolorystyczny">
+          <button class="theme-dot" data-theme-choice="paper" type="button" title="Papier (dzień)" aria-label="Motyw jasny papier"></button>
+          <button class="theme-dot" data-theme-choice="sepia" type="button" title="Ciepła sepia" aria-label="Motyw sepia"></button>
+          <button class="theme-dot" data-theme-choice="night" type="button" title="Wieczorne czytanie" aria-label="Motyw nocny"></button>
+        </div>
+
+        <a class="icon-btn pdf-btn" href="pdf/To-ja-Witek-A5.pdf" download="To-ja-Witek-A5.pdf" title="Pobierz książkę w PDF (A5)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="btn-label">PDF</span>
+        </a>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="reading-progress"></div>
+    </div>
+  </header>
+
+  <!-- Szuflada ze spisem treści -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="toc-drawer" aria-label="Spis treści książki" hidden>
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-kicker">Książka ilustrowana</div>
+        <h2 class="drawer-title">To ja, Witek!</h2>
+      </div>
+      <button class="icon-btn compact" id="btn-toc-close" type="button" aria-label="Zamknij spis treści">✕</button>
+    </div>
+
+    <nav class="drawer-nav" id="drawer-nav">
+      <a class="drawer-link" href="#okladka" data-route="okladka">
+        <span class="drawer-num">★</span>
+        <span>
+          <strong>Okładka i początek</strong>
+          <small>Wstęp i spis treści</small>
+        </span>
+      </a>
+      <div class="drawer-section-label">Rozdziały</div>
+      <div id="drawer-chapters"></div>
+      <div class="drawer-section-label">Dodatki</div>
+      <a class="drawer-link" href="#bohaterowie" data-route="bohaterowie">
+        <span class="drawer-num">👥</span>
+        <span>
+          <strong>Poznaj bohaterów</strong>
+          <small>Arkusz postaci i drużyna Forza</small>
+        </span>
+      </a>
+      <a class="drawer-link" href="#cala-ksiazka" data-route="cala-ksiazka">
+        <span class="drawer-num">📖</span>
+        <span>
+          <strong>Cała książka na jednej stronie</strong>
+          <small>Wygodne przewijanie lub druk</small>
+        </span>
+      </a>
+    </nav>
+
+    <div class="drawer-footer">
+      <div class="drawer-progress-text" id="drawer-progress-text">Przeczytano: 0 z 6 rozdziałów</div>
+      <div class="drawer-actions">
+        <a class="btn btn-secondary btn-sm" href="pdf/To-ja-Witek-A5.pdf" download="To-ja-Witek-A5.pdf">Pobierz PDF (A5)</a>
+        <button class="btn btn-ghost btn-sm" id="btn-print" type="button">Drukuj</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Główna treść -->
+  <main id="reader-main" class="reader-main" tabindex="-1"></main>
+
+  <!-- Stopka -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p class="footer-brand">⚽ <strong>To ja, Witek!</strong> · Ilustrowana opowieść dla młodych piłkarzy i czytelników</p>
+      <p class="footer-hint">Wskazówka: kliknij dowolną ilustrację, aby ją powiększyć · użyj strzałek <kbd>←</kbd> <kbd>→</kbd>, aby przełączać rozdziały.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox do powiększania ilustracji -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Podgląd ilustracji" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Zamknij podgląd">✕</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Poprzednia ilustracja">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Następna ilustracja">›</button>
+  </div>
+
+  <noscript>
+    <div class="noscript-box">
+      <h1>To ja, Witek!</h1>
+      <p>Ta strona wykorzystuje JavaScript do interaktywnego czytania. Możesz również pobrać książkę jako <a href="pdf/To-ja-Witek-A5.pdf">PDF (A5)</a> albo czytać rozdziały w formacie Markdown w katalogu <code>ksiazka/</code>.</p>
+    </div>
+  </noscript>
+
+  <script src="book-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
